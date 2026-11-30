@@ -5,7 +5,7 @@
 ###############################################################################
 # 1) Global ARGs
 ###############################################################################
-ARG FULL_STACK_VER=2026.1033
+ARG FULL_STACK_VER=2026.1034
 ARG QE_VER=7.5
 ARG QE_DIR=/opt/conda/envs/quantum-espresso-${QE_VER}
 ARG HQ_VER=0.19.0
@@ -15,7 +15,6 @@ ARG COMPUTER_LABEL="localhost"
 
 ARG HQ_URL_AMD64="https://github.com/It4innovations/hyperqueue/releases/download/v${HQ_VER}/hq-v${HQ_VER}-linux-x64.tar.gz"
 ARG HQ_URL_ARM64="https://github.com/It4innovations/hyperqueue/releases/download/v${HQ_VER}/hq-v${HQ_VER}-linux-arm64-linux.tar.gz"
-ARG MUON_PKG="aiidalab-qe-muon@git+https://github.com/aiidalab/aiidalab-qe-muon@v1.3.1"
 ARG AIIDA_HQ_PKG="aiida-hyperqueue~=0.4.0"
 
 ###############################################################################
@@ -43,12 +42,10 @@ RUN echo "Installing QE, Bader, and SKEAF..." && \
 ###############################################################################
 FROM ghcr.io/aiidalab/full-stack:${FULL_STACK_VER} AS base
 ARG AIIDA_HQ_PKG
-ARG MUON_PKG
 ARG COMPUTER_LABEL
 
 ENV COMPUTER_LABEL=${COMPUTER_LABEL}
 ENV AIIDA_HQ_PKG=${AIIDA_HQ_PKG}
-ENV MUON_PKG=${MUON_PKG}
 
 ENV QE_APP_FOLDER=/opt/conda/quantum-espresso
 
@@ -83,7 +80,7 @@ RUN set -ex; \
 
 # Install the app and its plugins into the user's local Python environment
 RUN python -m pip install --user --no-cache-dir . \
-    ${MUON_PKG} \
+    aiidalab-qe-muon \
     aiidalab-qe-vibroscopy \
     aiida-bader \
     aiida-qe-xspec \
