@@ -42,7 +42,6 @@ RUN echo "Installing QE, Bader, and SKEAF..." && \
 ###############################################################################
 FROM ghcr.io/aiidalab/full-stack:${FULL_STACK_VER} AS base
 ARG AIIDA_HQ_PKG
-ARG MUON_PKG
 ARG COMPUTER_LABEL
 
 ENV COMPUTER_LABEL=${COMPUTER_LABEL}
