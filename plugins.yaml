@@ -14,7 +14,8 @@ aiidalab-qe-muon:
     title: Muon spectroscopy
     description: Compute properties to assist µSR experiments, such as muon stopping sites and related properties (local fields and polarization signals).
     author: Miki Bonacci, Ifeanyi J. Onuorah, Pietro Bonfa', Giovanni Pizzi and Roberto de Renzi
-    github: https://github.com/aiidalab/aiidalab-qe-muon@v1.3.1
+    github: https://github.com/aiidalab/aiidalab-qe-muon
+    pip: aiidalab-qe-muon
     post_install: setup-python3
     status: stable
     category: calculation
