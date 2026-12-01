@@ -2,4 +2,4 @@
 
 """This module contains project version information for both the app and the workflow."""
 
-__version__ = "v26.11.2"
+__version__ = "v26.12.0"
