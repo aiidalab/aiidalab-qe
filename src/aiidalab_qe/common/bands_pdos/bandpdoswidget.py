@@ -355,7 +355,7 @@ class BandsPdosWidget(ipw.VBox):
             """
         else:
             self._model.update_bands_projections()
-            self._trace_selector_change({"new": 0})
+            self._select_first_trace()
 
     def _update_bands_projections_thickness(self, _):
         """Update the plot with the selected projection thickness."""
@@ -372,7 +372,7 @@ class BandsPdosWidget(ipw.VBox):
             """
         else:
             self._model.update_pdos_plot()
-            self._trace_selector_change({"new": 0})
+            self._select_first_trace()
 
     def _toggle_projection_controls(self):
         """If projections are available in the bands data,
@@ -395,6 +395,13 @@ class BandsPdosWidget(ipw.VBox):
         else:
             self.pdos_options.layout.display = "none"
             self.legend_interaction_description.layout.display = "none"
+
+    def _select_first_trace(self):
+        """Select the first trace, also showing it in the trace selector."""
+        if self.trace_selector.value == 0:
+            self._trace_selector_change({"new": 0})
+        else:
+            self.trace_selector.value = 0
 
     def _trace_selector_change(self, change):
         self._model.update_color_picker(change["new"])
