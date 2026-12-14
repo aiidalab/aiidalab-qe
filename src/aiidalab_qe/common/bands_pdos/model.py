@@ -288,14 +288,14 @@ class BandsPdosModel(Model):
     def update_trace_color(self, color):
         """Update the trace color."""
         trace_name = self.plot.data[self.trace].name
+        current_color = self.plot.data[self.trace].line.color
 
         with self.plot.batch_update():
-            if trace_name == "Bands (↑)":
-                rgba_color = hex_to_rgba(color, alpha=0.4)
-                # Update the specific trace by index
-                self.plot.data[self.trace].update(line={"color": rgba_color})
-            elif trace_name == "Bands (↓)":
-                rgba_color = hex_to_rgba(color, alpha=0.4)
+            if isinstance(current_color, str) and current_color.startswith("rgba"):
+                # Keep the transparency of semi-transparent traces (the spin-polarised
+                # bands), whatever their name
+                alpha = float(current_color[5:-1].split(",")[3])
+                rgba_color = hex_to_rgba(color, alpha=alpha)
                 # Update the specific trace by index
                 self.plot.data[self.trace].update(line={"color": rgba_color})
             else:
