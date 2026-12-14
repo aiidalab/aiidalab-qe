@@ -288,6 +288,7 @@ class QeAppWorkChain(WorkChain):
     def inspect_plugin(self):
         """Verify that the `pluginWorkChain` finished successfully."""
         self.report("Inspect plugins:")
+        failed_plugin = None
         for name, entry_point in plugin_entries.items():
             if not self.should_run_plugin(name):
                 continue
@@ -296,13 +297,16 @@ class QeAppWorkChain(WorkChain):
                 self.report(
                     f"Plugin {name} WorkChain failed with exit status {workchain.exit_status}"
                 )
-                return self.exit_codes.get(f"ERROR_SUB_PROCESS_FAILED_{name}")
+                failed_plugin = name
+                continue
             # Attach the output nodes directly as outputs of the workchain.
             self.out_many(
                 self.exposed_outputs(
                     workchain, entry_point["workchain"], namespace=name
                 )
             )
+        if failed_plugin is not None:
+            return self.exit_codes.get(f"ERROR_SUB_PROCESS_FAILED_{failed_plugin}")
 
     def on_terminated(self):
         """Clean the working directories of all child calculations if `clean_workdir=True` in the inputs."""
