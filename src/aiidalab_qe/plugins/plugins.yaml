@@ -8,7 +8,7 @@ aiidalab-qe-vibroscopy:
     post_install: setup-phonopy
     status: stable
     category: calculation
-    requires_aiidalab_qe: '>=26.11.1'
+    requires_aiidalab_qe: ">=26.11.1"
 
 aiidalab-qe-muon:
     title: Muon spectroscopy
@@ -19,7 +19,7 @@ aiidalab-qe-muon:
     post_install: setup-python3
     status: stable
     category: calculation
-    requires_aiidalab_qe: '>=26.11.1'
+    requires_aiidalab_qe: ">=26.11.1"
 
 aiida-bader:
     title: Bader charge analysis
@@ -27,11 +27,11 @@ aiida-bader:
     author: Xing Wang
     github: https://github.com/aiidaplugins/aiida-bader
     documentation: https://aiida-bader.readthedocs.io/
-    pip: aiida-bader>=0.2.4
+    pip: aiida-bader[gui]>=0.3.0
     post_install: post-install
     status: stable
     category: calculation
-    requires_aiidalab_qe: '>=26.11.1'
+    requires_aiidalab_qe: ">=26.11.1"
 
 aiida-qe-xspec:
     title: Core-level spectroscopy
@@ -43,7 +43,7 @@ aiida-qe-xspec:
     post_install: post-install
     status: beta
     category: calculation
-    requires_aiidalab_qe: '>=26.11.1'
+    requires_aiidalab_qe: ">=26.11.1"
 
 aiidalab-qe-wannier90:
     title: Wannier functions
@@ -53,7 +53,7 @@ aiidalab-qe-wannier90:
     documentation: https://aiidalab-qe-wannier90.readthedocs.io/
     status: beta
     category: calculation
-    requires_aiidalab_qe: '>=26.11.1'
+    requires_aiidalab_qe: ">=26.11.1"
 
 aiidalab-qe-hp:
     title: Hubbard parameters
@@ -64,7 +64,7 @@ aiidalab-qe-hp:
     pip: aiidalab-qe-hp>=0.1.8
     status: beta
     category: calculation
-    requires_aiidalab_qe: '>=26.11.1'
+    requires_aiidalab_qe: ">=26.11.1"
 
 aiidalab-qe-pp:
     title: Post-processing
@@ -75,4 +75,4 @@ aiidalab-qe-pp:
     post_install: post-install
     status: beta
     category: calculation
-    requires_aiidalab_qe: '>=26.11.1'
+    requires_aiidalab_qe: ">=26.11.1"

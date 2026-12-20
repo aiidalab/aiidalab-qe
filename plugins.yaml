@@ -27,7 +27,7 @@ aiida-bader:
     author: Xing Wang
     github: https://github.com/aiidaplugins/aiida-bader
     documentation: https://aiida-bader.readthedocs.io/
-    pip: aiida-bader>=0.2.4
+    pip: aiida-bader[gui]>=0.3.0
     post_install: post-install
     status: stable
     category: calculation
