@@ -82,7 +82,7 @@ RUN set -ex; \
 RUN python -m pip install --user --no-cache-dir . \
     aiidalab-qe-muon \
     aiidalab-qe-vibroscopy \
-    aiida-bader \
+    aiida-bader[gui] \
     aiida-qe-xspec \
     aiidalab-qe-hp \
     # the following git-installed plugins are due to PyPI quarantines - discard when resolved
